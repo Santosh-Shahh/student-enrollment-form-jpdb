@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Enrollment Form - Micro Project using JsonPowerDB">
+    <title>Student Enrollment Form | JsonPowerDB</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-custom">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">
+                    <span class="brand-icon">📚</span>
+                    <span class="brand-text">Student Enrollment</span>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <span class="navbar-badge">Powered by JsonPowerDB</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-container">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3">
+
+                <!-- Form Card -->
+                <div class="form-card">
+                    <!-- Card Header -->
+                    <div class="card-header-custom">
+                        <div class="header-icon">🎓</div>
+                        <h1 class="form-title">Student Enrollment Form</h1>
+                        <p class="form-subtitle">SCHOOL-DB / STUDENT-TABLE</p>
+                    </div>
+
+                    <!-- Status Message -->
+                    <div id="statusMessage" class="status-message" style="display: none;">
+                        <span id="statusIcon"></span>
+                        <span id="statusText"></span>
+                    </div>
+
+                    <!-- Form Body -->
+                    <div class="card-body-custom">
+                        <form id="enrollmentForm">
+                            <!-- Roll No (Primary Key) -->
+                            <div class="form-group-custom">
+                                <label for="rollNo" class="form-label">
+                                    <span class="label-icon">🔑</span>
+                                    Roll No. <span class="required-badge">Primary Key</span>
+                                </label>
+                                <input type="text" id="rollNo" class="form-control custom-input"
+                                    placeholder="Enter Roll Number" autocomplete="off">
+                                <div class="input-hint">Enter Roll No. and press Tab or click outside to check</div>
+                            </div>
+
+                            <!-- Full Name -->
+                            <div class="form-group-custom">
+                                <label for="fullName" class="form-label">
+                                    <span class="label-icon">👤</span>
+                                    Full Name
+                                </label>
+                                <input type="text" id="fullName" class="form-control custom-input"
+                                    placeholder="Enter Full Name" disabled>
+                            </div>
+
+                            <!-- Class -->
+                            <div class="form-group-custom">
+                                <label for="studentClass" class="form-label">
+                                    <span class="label-icon">🏫</span>
+                                    Class
+                                </label>
+                                <input type="text" id="studentClass" class="form-control custom-input"
+                                    placeholder="Enter Class" disabled>
+                            </div>
+
+                            <!-- Birth Date -->
+                            <div class="form-group-custom">
+                                <label for="birthDate" class="form-label">
+                                    <span class="label-icon">📅</span>
+                                    Birth Date
+                                </label>
+                                <input type="date" id="birthDate" class="form-control custom-input" disabled>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="form-group-custom">
+                                <label for="address" class="form-label">
+                                    <span class="label-icon">🏠</span>
+                                    Address
+                                </label>
+                                <textarea id="address" class="form-control custom-input custom-textarea"
+                                    placeholder="Enter Address" rows="3" disabled></textarea>
+                            </div>
+
+                            <!-- Enrollment Date -->
+                            <div class="form-group-custom">
+                                <label for="enrollmentDate" class="form-label">
+                                    <span class="label-icon">📝</span>
+                                    Enrollment Date
+                                </label>
+                                <input type="date" id="enrollmentDate" class="form-control custom-input" disabled>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="button-group">
+                                <button type="button" id="btnSave" class="btn btn-custom btn-save" disabled
+                                    onclick="saveStudent()">
+                                    <span class="btn-icon">💾</span> Save
+                                </button>
+                                <button type="button" id="btnUpdate" class="btn btn-custom btn-update" disabled
+                                    onclick="updateStudent()">
+                                    <span class="btn-icon">✏️</span> Update
+                                </button>
+                                <button type="button" id="btnReset" class="btn btn-custom btn-reset" disabled
+                                    onclick="resetForm()">
+                                    <span class="btn-icon">🔄</span> Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card">
+                    <h3 class="info-title">ℹ️ How to Use</h3>
+                    <ul class="info-list">
+                        <li>Enter a <strong>Roll Number</strong> in the primary key field</li>
+                        <li>If the Roll No. is <strong>new</strong>, fill the form and click <strong>Save</strong></li>
+                        <li>If the Roll No. <strong>exists</strong>, modify the fields and click <strong>Update</strong>
+                        </li>
+                        <li>Click <strong>Reset</strong> to clear the form and start over</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <p>Student Enrollment Form &mdash; Micro Project | Built with
+                <a href="https://login2explore.com/jpdb/" target="_blank" rel="noopener">JsonPowerDB</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <!-- JPDB Commons -->
+    <script src="https://login2explore.com/jpdb/resources/js/0.0.4/jpdb-commons.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
